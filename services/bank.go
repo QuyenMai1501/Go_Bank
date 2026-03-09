@@ -106,6 +106,10 @@ func Transfer(fromUsername, toUsername string, amount float64) error {
 		}
 	}
 
+	if toIndex == -1 {
+		return errors.New("Tài khoản nhận không tồn tại")
+	}
+
 	if accounts[fromIndex].Balance < amount {
 		return errors.New("Số dư không đủ")
 	}
